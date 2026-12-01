@@ -1,0 +1,10 @@
+{
+  "extends": "@bouquet/config/tsconfig/react-app.json",
+  "compilerOptions": {
+    "paths": {
+      "@/*": ["./src/*"]
+    }
+  },
+  "include": ["src", "e2e", "*.ts"],
+  "exclude": ["node_modules", ".output"]
+}

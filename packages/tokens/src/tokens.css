@@ -1,0 +1,20 @@
+/*
+ * Дизайн-токены (ADR-0002). Единственное место, где разрешены HEX-цвета.
+ * Базовая палитра → семантические токены. Компоненты используют только семантические.
+ * Полный набор и генерация из TS — задача «Дизайн-токены и темизация».
+ */
+:root {
+  /* Палитра */
+  --color-black-950: #040a0a;
+  --color-turquoise-400: #43ffd2;
+  --color-wine-700: #7d2253;
+  --color-pink-400: #d978ac;
+  --color-white: #fff;
+
+  /* Семантика */
+  --color-bg: var(--color-black-950);
+  --color-text: var(--color-white);
+  --color-accent: var(--color-turquoise-400);
+  --color-accent-2: var(--color-wine-700);
+  --color-accent-3: var(--color-pink-400);
+}

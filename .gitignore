@@ -8,8 +8,24 @@ build/
 *.log
 .vscode/*
 !.vscode/extensions.json
+!.vscode/settings.json
 .idea/
 coverage/
 
 # Исходники ассетов (тяжёлые оригиналы из Figma)
 assets-source/
+
+# TanStack Start / Nitro / Turborepo
+.output/
+.nitro/
+.tanstack/
+.vinxi/
+.turbo/
+*.tsbuildinfo
+
+# Playwright / Lighthouse CI
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+.lighthouseci/

@@ -1,0 +1,39 @@
+{
+  "name": "bouquet-shop",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.25.1",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "start": "turbo run start",
+    "lint": "turbo run lint && pnpm lint:styles",
+    "lint:fix": "turbo run lint:fix && pnpm lint:styles --fix",
+    "lint:styles": "stylelint \"**/*.css\"",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "test:e2e": "turbo run test:e2e",
+    "lhci": "turbo run lhci",
+    "prepare": "husky"
+  },
+  "devDependencies": {
+    "@bouquet/config": "workspace:*",
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
+    "eslint": "^9.39.5",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.6.3",
+    "prettier": "^3.10.1",
+    "stylelint": "^18.1.0",
+    "stylelint-config-recess-order": "^7.10.2",
+    "stylelint-config-standard": "^41.1.0",
+    "stylelint-order": "^9.0.0",
+    "turbo": "^2.11.13",
+    "typescript": "~6.0.3"
+  }
+}

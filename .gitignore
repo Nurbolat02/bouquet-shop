@@ -1,0 +1,30 @@
+node_modules/
+dist/
+build/
+.env
+.env.*
+!.env.example
+.DS_Store
+*.log
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea/
+coverage/
+
+# Исходники ассетов (тяжёлые оригиналы из Figma)
+assets-source/
+
+# Next.js / Turborepo
+.next/
+out/
+next-env.d.ts
+.turbo/
+*.tsbuildinfo
+
+# Playwright / Lighthouse CI
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+.lighthouseci/

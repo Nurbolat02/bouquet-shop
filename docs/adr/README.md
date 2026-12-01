@@ -4,9 +4,9 @@
 
 | № | Решение | Статус |
 |---|---|---|
-| [0001](0001-framework-nextjs-app-router.md) | Фреймворк: Next.js (App Router) + TypeScript | Принято |
+| [0001](0001-framework-tanstack-start.md) | Фреймворк: TanStack Start + TypeScript | Принято |
 | [0002](0002-styling-css-modules-and-tokens.md) | Стили: CSS Modules + дизайн-токены на CSS-переменных | Принято |
-| [0003](0003-state-zustand-cart-and-data.md) | Состояние: Zustand для корзины, серверные компоненты для данных | Принято |
+| [0003](0003-state-zustand-cart-and-data.md) | Состояние: Zustand для корзины, loaders роутов для данных | Принято |
 | [0004](0004-testing-vitest-playwright.md) | Тесты: Vitest + Testing Library, Playwright, Lighthouse CI | Принято |
 | [0005](0005-monorepo-pnpm-turborepo.md) | Монорепо: pnpm workspaces + Turborepo | Принято |
 

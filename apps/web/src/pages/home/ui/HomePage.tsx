@@ -2,7 +2,7 @@ import { VisuallyHidden } from '@bouquet/ui';
 
 import { siteConfig } from '@/shared/config/site';
 
-export default function HomePage() {
+export function HomePage() {
   return (
     <main>
       <h1>{siteConfig.name}</h1>

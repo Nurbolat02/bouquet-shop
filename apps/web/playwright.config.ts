@@ -3,7 +3,7 @@ import { defineConfig, devices } from '@playwright/test';
 const PORT = 3000;
 const isCI = Boolean(process.env.CI);
 
-// E2E гоняем против production-сборки (ADR-0004): перед запуском нужен `pnpm build`.
+// E2E гоняем против production-сборки (ADR-0004): Turborepo сам запускает build перед test:e2e.
 export default defineConfig({
   testDir: './e2e',
   fullyParallel: true,
@@ -39,7 +39,8 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: `pnpm start --port ${PORT}`,
+    command: 'pnpm start',
+    env: { PORT: String(PORT) },
     url: `http://localhost:${PORT}`,
     reuseExistingServer: !isCI,
   },

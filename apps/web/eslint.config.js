@@ -1,3 +1,3 @@
-import { createNextConfig } from '@bouquet/config/eslint/next';
+import { createReactConfig } from '@bouquet/config/eslint/react';
 
-export default createNextConfig({ rootDir: import.meta.dirname });
+export default createReactConfig({ rootDir: import.meta.dirname });

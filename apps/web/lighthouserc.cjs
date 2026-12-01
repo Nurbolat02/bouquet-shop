@@ -2,7 +2,7 @@
 module.exports = {
   ci: {
     collect: {
-      startServerCommand: 'pnpm start --port 3000',
+      startServerCommand: 'pnpm start',
       url: ['http://localhost:3000/'],
       numberOfRuns: 3,
     },

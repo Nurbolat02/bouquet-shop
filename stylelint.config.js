@@ -1,7 +1,13 @@
 /** @type {import('stylelint').Config} */
 export default {
   extends: ['stylelint-config-standard', 'stylelint-config-recess-order'],
-  ignoreFiles: ['**/node_modules/**', '**/.next/**', '**/coverage/**', 'assets-source/**'],
+  ignoreFiles: [
+    '**/node_modules/**',
+    '**/.output/**',
+    '**/dist/**',
+    '**/coverage/**',
+    'assets-source/**',
+  ],
   rules: {
     // Цвета только через токены (ADR-0002): ни HEX, ни цветовых функций, ни имён цветов.
     'color-no-hex': true,

@@ -15,10 +15,11 @@ coverage/
 # Исходники ассетов (тяжёлые оригиналы из Figma)
 assets-source/
 
-# Next.js / Turborepo
-.next/
-out/
-next-env.d.ts
+# TanStack Start / Nitro / Turborepo
+.output/
+.nitro/
+.tanstack/
+.vinxi/
 .turbo/
 *.tsbuildinfo
 

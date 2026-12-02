@@ -1,6 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router';
 
-import { colorTokens } from '@bouquet/tokens';
+import { colors } from '@bouquet/tokens';
 
 // Заглушка: функции админки решаются в задаче «Решение по админке».
 export const Route = createFileRoute('/')({
@@ -11,7 +11,7 @@ function AdminHomePage() {
   return (
     <main>
       <h1>Админка</h1>
-      <p>Цветовые токены темы: {colorTokens.join(', ')}</p>
+      <p>Цветовые токены темы: {Object.keys(colors).join(', ')}</p>
     </main>
   );
 }

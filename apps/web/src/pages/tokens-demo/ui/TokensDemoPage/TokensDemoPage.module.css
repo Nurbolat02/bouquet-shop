@@ -1,0 +1,149 @@
+.root {
+  display: grid;
+  gap: var(--space-12);
+  max-inline-size: var(--container-width);
+  padding-block: var(--space-10);
+  padding-inline: var(--container-padding);
+  margin-inline: auto;
+}
+
+.title {
+  font-size: var(--font-size-h1);
+}
+
+.lead {
+  max-inline-size: 48rem;
+  font-size: var(--font-size-lg);
+
+  /* Длинные пути и команды переносим, иначе на 320 px они вылезают за экран. */
+  & code {
+    overflow-wrap: anywhere;
+  }
+}
+
+.section {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.sectionTitle {
+  font-size: var(--font-size-h3);
+  color: var(--color-accent);
+}
+
+.muted {
+  font-size: var(--font-size-sm);
+  opacity: 0.7;
+}
+
+.swatches {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr));
+  gap: var(--space-4);
+  padding: 0;
+  font-size: var(--font-size-xs);
+  list-style: none;
+}
+
+.swatch {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.swatchColor {
+  display: block;
+  block-size: 4rem;
+  border: 1px solid color-mix(in srgb, var(--color-text) 30%, transparent);
+}
+
+.glowButtons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.glowButton {
+  padding-block: var(--space-2);
+  padding-inline: var(--space-4);
+  font-size: var(--font-size-xs);
+  text-transform: uppercase;
+  border: 1px solid var(--color-accent);
+  transition:
+    color var(--duration-fast),
+    background-color var(--duration-fast);
+
+  &:hover,
+  &[aria-pressed='true'] {
+    color: var(--color-bg);
+    background-color: var(--color-accent);
+  }
+}
+
+.typeList,
+.spaceList {
+  display: grid;
+  gap: var(--space-4);
+  padding: 0;
+  list-style: none;
+}
+
+.typeRow {
+  display: grid;
+  gap: var(--space-1);
+  min-inline-size: 0;
+}
+
+.typeMeta {
+  font-size: var(--font-size-xs);
+  opacity: 0.7;
+}
+
+.headingSample {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-family: var(--font-heading);
+  line-height: var(--line-height-heading);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.spaceRow {
+  display: grid;
+  grid-template-columns: 6rem 1fr;
+  gap: var(--space-4);
+  align-items: center;
+  font-size: var(--font-size-xs);
+}
+
+.spaceBar {
+  display: block;
+  block-size: var(--space-4);
+  background-color: var(--color-accent-3);
+}
+
+/* Подпись активного брейкпоинта меняется медиазапросами на @custom-media из токенов. */
+.currentBreakpoint::after {
+  color: var(--color-accent);
+  content: 'база (< 480 px)';
+
+  @media (--bp-sm) {
+    content: '--bp-sm (≥ 480 px)';
+  }
+
+  @media (--bp-md) {
+    content: '--bp-md (≥ 1024 px)';
+  }
+
+  @media (--bp-lg) {
+    content: '--bp-lg (≥ 1440 px)';
+  }
+
+  @media (--bp-xl) {
+    content: '--bp-xl (≥ 1920 px)';
+  }
+}
+
+.plainList {
+  padding: 0;
+  list-style: none;
+}

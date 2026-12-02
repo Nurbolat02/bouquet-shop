@@ -262,7 +262,7 @@ export function Button({ variant = 'primary', className, children, ...rest }: Bu
 | CSS-переменная (токен) | kebab-case с группой | `--color-accent`, `--bp-md` |
 | Файл ассета | kebab-case, ретина с `@2x` | `product-yellow-roses@2x.webp` |
 
-Имена в коде — на английском. Комментарии, документация, тексты коммитов — по-русски.
+Имена в коде и тексты коммитов — на английском. Комментарии и документация — по-русски.
 
 ## 6. Ассеты
 
@@ -330,7 +330,7 @@ export function Button({ variant = 'primary', className, children, ...rest }: Bu
 - Форматирование делает Prettier 🤖: одинарные кавычки, точка с запятой, ширина строки 100. Руками не выравниваем.
 - `console.log` в рабочем коде запрещён 🤖. В тестах и скриптах можно.
 - Сравнение — только `===` 🤖.
-- Коммиты — Conventional Commits 🤖: `feat(cart): сохранять корзину между вкладками`. Процесс веток и PR — в задаче «Git-процесс».
+- Коммиты — Conventional Commits на английском 🤖: `feat(cart): persist cart between tabs`. Ветки, PR и защита веток — в [git-flow.md](git-flow.md).
 
 ---
 

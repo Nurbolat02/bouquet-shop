@@ -1,5 +1,4 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "buildCommand": "pnpm run build",
-  "ignoreCommand": "npx turbo-ignore @bouquet/admin"
+  "buildCommand": "pnpm run build"
 }

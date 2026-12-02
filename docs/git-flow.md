@@ -42,7 +42,7 @@
 4. Открыть PR **в `dev`** (не в `main`). Заполнить шаблон: что сделано, ссылка на задачу, как проверить.
 5. Дождаться зелёного CI и preview-ссылки от Vercel в PR.
 6. Проверяющий (преподаватель) смотрит PR и ставит **Approve**. Без одобрения смержить нельзя.
-7. Смержить PR кнопкой **Merge pull request** (merge commit). Ветка задачи после мержа удаляется автоматически.
+7. Смержить PR кнопкой **Merge pull request** (merge commit). Ветка задачи после мержа остаётся в репозитории.
 8. Перевести задачу в ClickUp в **complete** и оставить комментарий со ссылкой на PR.
 
 Одна задача = одна ветка = один PR. Файлы разных задач в одном PR не смешиваем.
@@ -93,11 +93,11 @@ chore(deps): update vite to 8.4
 - ✅ Allow merge commits
 - ⬜ Allow squash merging
 - ⬜ Allow rebase merging
-- ✅ Automatically delete head branches (ветка задачи удалится после мержа)
+- ⬜ Automatically delete head branches (ветки задач после мержа не удаляем)
 
 ### 2. Добавить проверяющего
 
-**Settings → Collaborators → Add people** — пригласить преподавателя с ролью **Write**. Без этого он не сможет поставить Approve, а свой PR автор одобрить не может.
+**Settings → Collaborators → Add people** — пригласить преподавателя. В личном репозитории выбирать роль не нужно: у collaborator уже есть права на запись и на Approve. Приглашение он должен принять (в списке будет «Collaborator», а не «Pending invite»). Без этого он не сможет одобрить PR, а свой PR автор одобрить не может.
 
 ### 3. Правило для `main` и `dev`
 

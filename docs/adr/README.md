@@ -9,6 +9,7 @@
 | [0003](0003-state-zustand-cart-and-data.md) | Состояние: Zustand для корзины, loaders роутов для данных | Принято |
 | [0004](0004-testing-vitest-playwright.md) | Тесты: Vitest + Testing Library, Playwright, Lighthouse CI | Принято |
 | [0005](0005-monorepo-pnpm-turborepo.md) | Монорепо: pnpm workspaces + Turborepo | Принято |
+| [0006](0006-tokens-demo-page.md) | Демонстрация токенов: страница `/dev/tokens`, без Storybook | Принято |
 
 ## Как писать ADR
 

@@ -542,6 +542,9 @@ importers:
       '@bouquet/config':
         specifier: workspace:*
         version: link:../config
+      '@vitest/coverage-v8':
+        specifier: 'catalog:'
+        version: 5.1.2(vitest@5.1.2)
       eslint:
         specifier: 'catalog:'
         version: 9.39.5(jiti@2.7.0)(supports-color@7.2.0)
@@ -557,6 +560,9 @@ importers:
       '@bouquet/config':
         specifier: workspace:*
         version: link:../config
+      '@vitest/coverage-v8':
+        specifier: 'catalog:'
+        version: 5.1.2(vitest@5.1.2)
       eslint:
         specifier: 'catalog:'
         version: 9.39.5(jiti@2.7.0)(supports-color@7.2.0)
@@ -576,6 +582,9 @@ importers:
       '@bouquet/config':
         specifier: workspace:*
         version: link:../config
+      '@vitest/coverage-v8':
+        specifier: 'catalog:'
+        version: 5.1.2(vitest@5.1.2)
       eslint:
         specifier: 'catalog:'
         version: 9.39.5(jiti@2.7.0)(supports-color@7.2.0)
@@ -603,6 +612,9 @@ importers:
       '@types/react':
         specifier: 'catalog:'
         version: 19.3.3
+      '@vitest/coverage-v8':
+        specifier: 'catalog:'
+        version: 5.1.2(vitest@5.1.2)
       eslint:
         specifier: 'catalog:'
         version: 9.39.5(jiti@2.7.0)(supports-color@7.2.0)

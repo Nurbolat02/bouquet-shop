@@ -14,9 +14,11 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run --passWithNoTests",
     "generate": "vitest run src/generate.test.ts --update"
+    "test:coverage": "vitest run --coverage"
   },
   "devDependencies": {
     "@bouquet/config": "workspace:*",
+    "@vitest/coverage-v8": "catalog:",
     "eslint": "catalog:",
     "typescript": "catalog:",
     "vitest": "catalog:"

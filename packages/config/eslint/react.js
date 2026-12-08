@@ -1,6 +1,7 @@
 // ESLint-конфиг для React-приложений на TanStack Start:
 // база + React, хуки, доступность, импорты, TanStack Router, FSD-слои.
 import tanstackRouter from '@tanstack/eslint-plugin-router';
+import boundaries from 'eslint-plugin-boundaries';
 import prettier from 'eslint-config-prettier';
 import { createTypeScriptImportResolver } from 'eslint-import-resolver-typescript';
 import { importX } from 'eslint-plugin-import-x';
@@ -27,6 +28,58 @@ const fsdZones = FSD_LAYERS.flatMap((layer, index) =>
   })),
 );
 
+/** Слои, которые делятся на слайсы (app и shared делятся сразу на сегменты). */
+const SLICED_LAYERS = ['pages', 'widgets', 'features', 'entities'];
+
+/** Каждый слайс — отдельный элемент boundaries; имя слайса попадает в captured.slice. */
+const fsdElements = SLICED_LAYERS.map((layer) => ({
+  type: layer,
+  pattern: `src/${layer}/*`,
+  capture: ['slice'],
+}));
+
+/** Все связи boundaries между элементами, кроме «internal» (файл того же слайса). */
+const NON_INTERNAL_RELATIONSHIPS = [
+  'parent',
+  'child',
+  'descendant',
+  'ancestor',
+  'sibling',
+  'uncle',
+  'nephew',
+];
+
+/**
+ * Правила импортов между слайсами (docs/conventions.md, раздел 2).
+ * По умолчанию всё разрешено: порядок слоёв проверяет import-x/no-restricted-paths.
+ */
+const fsdPolicies = [
+  {
+    // Снаружи слайса — только через его index.ts.
+    disallow: {
+      to: { element: { types: SLICED_LAYERS, fileInternalPath: '!index.ts' } },
+      // Импорт изнутри того же слайса (relationship «internal») разрешён; у чужого слайса связь null.
+      dependency: { relationship: { to: [null, ...NON_INTERNAL_RELATIONSHIPS] } },
+    },
+    message:
+      'FSD: слайс «{{ to.element.types.[0] }}/{{ to.element.captured.slice }}» импортируем только через его index.ts.',
+  },
+  {
+    // Слайсы одного слоя не импортируют друг друга.
+    from: { element: { types: SLICED_LAYERS } },
+    disallow: {
+      to: {
+        element: {
+          types: '{{ from.element.types.[0] }}',
+          captured: { slice: '!{{ from.element.captured.slice }}' },
+        },
+      },
+    },
+    message:
+      'FSD: слайс «{{ from.element.types.[0] }}/{{ from.element.captured.slice }}» не может импортировать соседний слайс «{{ to.element.captured.slice }}». Общий код переносим слоем ниже.',
+  },
+];
+
 const CODE_FILES = ['**/*.{js,jsx,mjs,ts,tsx,mts,cts}'];
 
 /**
@@ -49,6 +102,7 @@ export function createReactConfig({ rootDir }) {
         'jsx-a11y': jsxA11y,
         'import-x': importX,
         '@tanstack/router': tanstackRouter,
+        boundaries,
       },
       languageOptions: {
         globals: { ...globals.browser },
@@ -57,6 +111,9 @@ export function createReactConfig({ rootDir }) {
       settings: {
         react: { version: 'detect' },
         'import-x/resolver-next': [createTypeScriptImportResolver({ project: rootDir })],
+        'import/resolver': { typescript: { project: rootDir } },
+        'boundaries/root-path': rootDir,
+        'boundaries/elements': fsdElements,
       },
       rules: {
         ...react.configs.flat.recommended.rules,
@@ -69,6 +126,7 @@ export function createReactConfig({ rootDir }) {
         'react/jsx-no-useless-fragment': 'error',
 
         'import-x/no-restricted-paths': ['error', { basePath: rootDir, zones: fsdZones }],
+        'boundaries/dependencies': ['error', { default: 'allow', policies: fsdPolicies }],
         'import-x/no-cycle': 'error',
         'import-x/no-duplicates': 'error',
         'import-x/no-self-import': 'error',

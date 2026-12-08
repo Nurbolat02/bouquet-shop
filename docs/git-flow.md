@@ -78,7 +78,7 @@ chore(deps): update vite to 8.4
 
 - Шаблон подставляется автоматически: [.github/pull_request_template.md](../.github/pull_request_template.md).
 - Заголовок PR — в том же формате, что коммит: `feat(catalog): catalog page layout`.
-- В описании обязательно ссылка на задачу ClickUp.
+- В описании обязательно ID задачи ClickUp в формате `CU-<id>`, например `CU-1amhxucvuqv`.
 - PR должен быть небольшим и про одно. Если задача большая, её лучше разбить в ClickUp.
 
 **Способ мержа — только merge commit.** Все коммиты ветки сохраняются в истории, плюс коммит «Merge pull request #N». Squash и rebase отключены в настройках репозитория.

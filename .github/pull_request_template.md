@@ -1,8 +1,8 @@
 ## Задача
 
-<!-- Ссылка на задачу в ClickUp -->
+<!-- ID задачи в ClickUp в формате CU-<id>, например CU-1amhxucvuqv -->
 
-ClickUp:
+ClickUp: CU-
 
 ## Что сделано
 

@@ -72,9 +72,9 @@ entities/cart/
 
 ### Правила импортов
 
-- **Снаружи слайса — только через его `index.ts`:** `import { CartItem } from '@/entities/cart'`, а не `'@/entities/cart/ui/CartItem/CartItem'`.
+- **Снаружи слайса — только через его `index.ts`** 🤖 (`boundaries/dependencies`): `import { CartItem } from '@/entities/cart'`, а не `'@/entities/cart/ui/CartItem/CartItem'`.
 - **Внутри слайса — относительными путями:** `import { useCartStore } from '../model/cart-store'`.
-- **Слайсы одного слоя не импортируют друг друга.** `features/add-to-cart` не может взять что-то из `features/checkout-form`. Если общее понадобилось двум слайсам, значит, оно живёт слоем ниже.
+- **Слайсы одного слоя не импортируют друг друга** 🤖 (`boundaries/dependencies`). `features/add-to-cart` не может взять что-то из `features/checkout-form`. Если общее понадобилось двум слайсам, значит, оно живёт слоем ниже.
 - Алиас `@/` указывает на `apps/web/src`.
 - Порядок импортов: внешние пакеты → `@bouquet/*` → `@/…` → относительные → типы, группы через пустую строку, внутри по алфавиту 🤖 (`import-x/order`, исправляется автоматически).
 - Циклические импорты запрещены 🤖 (`import-x/no-cycle`).
@@ -145,7 +145,7 @@ export function Button({ variant = 'primary', className, children, ...rest }: Bu
 }
 ```
 
-- **Функциональные компоненты, только именованный экспорт:** `export function Button`, `import { Button }`. `export default` не используем: так имя одинаковое во всех импортах, а переименование ловит TypeScript. Исключение — конфиги, где default требует сам инструмент.
+- **Функциональные компоненты, только именованный экспорт** 🤖 (`import-x/no-default-export`): `export function Button`, `import { Button }`. `export default` не используем: так имя одинаковое во всех импортах, а переименование ловит TypeScript. Исключения — конфиги (`*.config.*`), где default требует сам инструмент, и объявления типов (`*.d.ts`).
 - **Пропсы описываем через `interface ИмяProps`** прямо над компонентом. Если компонент оборачивает HTML-элемент, расширяем его атрибуты (`ComponentPropsWithoutRef<'button'>`) и пробрасываем `...rest`, чтобы работали `aria-*`, `onClick` и прочее.
 - Компонент принимает `className` снаружи, если его могут понадобиться подвинуть на странице. Внешние отступы (`margin`) задаёт **родитель**, а не сам компонент.
 - Логику (вычисления, работу со стором, эффекты) выносим из разметки в хук или в `model/` слайса. Компонент в `ui/` по возможности только рисует.
@@ -197,13 +197,14 @@ export function Button({ variant = 'primary', className, children, ...rest }: Bu
 ### Единицы
 
 - **`rem`** для размеров шрифтов, отступов, размеров блоков. `1rem = 16px`, корневой размер шрифта не меняем.
-- **`px`** — только для рамок (`1px`), теней и мелких декоративных деталей, которые не должны масштабироваться.
+- **`px`** — только для рамок (`1px`), теней и мелких декоративных деталей, которые не должны масштабироваться. В `font-size`, `font`, `margin*`, `padding*` и `gap` `px` запрещён 🤖 (`declaration-property-unit-disallowed-list`). Если деталь отступа действительно не должна масштабироваться, отключаем правило на одной строке с объяснением, как в `VisuallyHidden`.
 - **`%`, `vw`, `fr`** — для сеток и резиновых блоков. Для высоты экрана на мобильных — `dvh`, а не `vh` (из-за адресной строки браузера).
 - Размер шрифта, который должен плавно расти между мобилкой и десктопом, задаём через `clamp()`, а не набором медиазапросов.
 
 ### Адаптив: mobile-first
 
 - Базовые стили пишем **для мобилки (320 px)**, а для широких экранов **дописываем** медиазапросами по минимальной ширине. Запросы по максимальной ширине не используем, чтобы переопределения шли в одну сторону.
+- В медиазапросах компонентов разрешены только брейкпоинты `--bp-*` и медиафичи `prefers-reduced-motion`, `prefers-color-scheme`, `hover`, `pointer` 🤖 (`media-feature-name-allowed-list`). Числа, `max-width` и `width >= …` ловит линтер; объявлять ширины можно только в `packages/tokens/src/media.css`.
 - Брейкпоинты — фиксированный набор, других значений в коде нет:
 
   | Имя | Условие | Что это |
@@ -242,8 +243,8 @@ export function Button({ variant = 'primary', className, children, ...rest }: Bu
 | Что | Как | Пример |
 |---|---|---|
 | Папки слайсов, сегментов, пакетов | kebab-case | `add-to-cart/`, `catalog-filters/` |
-| Папка и файл компонента | PascalCase | `BouquetCard/BouquetCard.tsx` |
-| Остальные файлы `.ts` | kebab-case | `cart-store.ts`, `format-price.ts` |
+| Папка и файл компонента | PascalCase (файл 🤖) | `BouquetCard/BouquetCard.tsx` |
+| Остальные файлы `.ts` | kebab-case 🤖 | `cart-store.ts`, `format-price.ts` |
 | CSS-модуль | как компонент + `.module.css` | `BouquetCard.module.css` |
 | Тест | как файл + `.test.ts(x)` | `format-price.test.ts` |
 | E2E-тест | сценарий + `.spec.ts` в `apps/web/e2e/` | `checkout.spec.ts` |
@@ -261,6 +262,8 @@ export function Button({ variant = 'primary', className, children, ...rest }: Bu
 | CSS-класс | camelCase | `.priceOld` |
 | CSS-переменная (токен) | kebab-case с группой | `--color-accent`, `--bp-md` |
 | Файл ассета | kebab-case, ретина с `@2x` | `product-yellow-roses@2x.webp` |
+
+Имена файлов проверяет `check-file/filename-naming-convention` 🤖: `.tsx` внутри сегмента `ui/` (и в `packages/ui/src`) — PascalCase, остальные `.ts`/`.tsx`/`.js` — kebab-case. Средние расширения (`.test`, `.module`, `.config`, `.d`) не учитываются. Файлы роутов в `app/routes/` не проверяются: их имена задаёт TanStack Router (`__root.tsx`, `dev.tokens.tsx`). Имена папок пока держим на ревью.
 
 Имена в коде и тексты коммитов — на английском. Комментарии и документация — по-русски.
 
@@ -332,15 +335,3 @@ export function Button({ variant = 'primary', className, children, ...rest }: Bu
 - Сравнение — только `===` 🤖.
 - Коммиты — Conventional Commits на английском 🤖: `feat(cart): persist cart between tabs`. Ветки, PR и защита веток — в [git-flow.md](git-flow.md).
 
----
-
-### Что пока держится на ревью и стоит автоматизировать
-
-Эти правила можно проверять линтером, но сейчас они не настроены. Уходят в задачу про линтеры:
-
-- импорт слайса только через `index.ts` (запрет глубоких импортов вида `@/entities/cart/ui/...`);
-- запрет импортов между слайсами одного слоя;
-- только именованный экспорт (`import-x/no-default-export`, кроме конфигов);
-- нейминг файлов (PascalCase для компонентов, kebab-case для остального);
-- запрет `px` для `font-size` и отступов;
-- запрет медиазапросов по максимальной ширине и чисел вместо `--bp-*`.

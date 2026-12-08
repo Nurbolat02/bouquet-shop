@@ -31,6 +31,8 @@ pnpm install         # зависимости всех пакетов + git-ху
 pnpm dev             # сайт: http://localhost:3000, админка: http://localhost:3001
 ```
 
+Если `corepack enable` падает с `EACCES: permission denied` (Node поставлен в системную папку, например `/usr/local`), включи pnpm в домашнюю папку: `corepack enable --install-directory ~/.local/bin` (папка должна быть в `PATH`). С Node через `nvm` такой проблемы нет.
+
 Переменные окружения для локального запуска не нужны, подробности в [`.env.example`](.env.example). Файл `apps/web/.env.local` с `VERCEL_OIDC_TOKEN` создаёт Vercel CLI (`vercel env pull`), для запуска он не нужен.
 
 Страница всех дизайн-токенов и компонентов — http://localhost:3000/dev/tokens ([ADR-0006](docs/adr/0006-tokens-demo-page.md)).

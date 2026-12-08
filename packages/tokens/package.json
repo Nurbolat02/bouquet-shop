@@ -13,7 +13,7 @@
     "lint:fix": "eslint . --fix",
     "typecheck": "tsc --noEmit",
     "test": "vitest run --passWithNoTests",
-    "generate": "vitest run src/generate.test.ts --update"
+    "generate": "vitest run src/generate.test.ts --update",
     "test:coverage": "vitest run --coverage"
   },
   "devDependencies": {

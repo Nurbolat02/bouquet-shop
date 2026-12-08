@@ -11,6 +11,7 @@
     "lint:fix": "eslint . --fix",
     "typecheck": "tsc --noEmit",
     "test": "vitest run --passWithNoTests",
+    "test:coverage": "vitest run --coverage",
     "test:e2e": "playwright test",
     "lhci": "lhci autorun"
   },
@@ -31,6 +32,7 @@
   "devDependencies": {
     "@axe-core/playwright": "catalog:",
     "@bouquet/config": "workspace:*",
+    "@csstools/postcss-global-data": "catalog:",
     "@lhci/cli": "catalog:",
     "@playwright/test": "catalog:",
     "@testing-library/dom": "catalog:",
@@ -45,6 +47,7 @@
     "eslint": "catalog:",
     "jsdom": "catalog:",
     "nitro": "catalog:",
+    "postcss-custom-media": "catalog:",
     "typescript": "catalog:",
     "vite": "catalog:",
     "vitest": "catalog:"

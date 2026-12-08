@@ -93,7 +93,9 @@ product-crimson-roses, product-flower-cups, product-hydrangea-roses, product-lav
 | home-gifts-kraft | «Особенный повод» | 494×741 / 987×1481 |
 | home-florist-xmas-basket, home-golden-box-arrangement, home-xmas-candle-arrangement, home-xmas-tree-arrangement | Instagram-сетка | ~290×290 / ~580×580 |
 
-## Шрифты — `assets/fonts/`
+## Шрифты — `apps/web/src/shared/assets/fonts/`
+
+Перенесены в приложение в задаче «Дизайн-токены и темизация», `@font-face` — в `apps/web/src/app/styles/fonts.css`.
 
 | Ассет | Где используется | Формат | Оси | Вес |
 |---|---|---|---|---|

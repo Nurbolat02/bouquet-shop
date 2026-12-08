@@ -1,14 +1,5 @@
+/* Глобальные стили приложения. Подключаются один раз в корневом роуте (app/routes/__root.tsx). */
 @import '@bouquet/tokens/tokens.css';
-
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  font-family: system-ui, sans-serif;
-  color: var(--color-text);
-  background-color: var(--color-bg);
-}
+@import './fonts.css';
+@import './reset.css';
+@import './base.css';

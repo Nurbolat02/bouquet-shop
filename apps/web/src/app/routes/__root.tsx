@@ -1,6 +1,8 @@
 import { createRootRoute, HeadContent, Outlet, Scripts } from '@tanstack/react-router';
 
 import globalCss from '@/app/styles/global.css?url';
+import cormorantFont from '@/shared/assets/fonts/cormorant-variable.woff2?url';
+import oswaldFont from '@/shared/assets/fonts/oswald-variable.woff2?url';
 import { siteConfig } from '@/shared/config/site';
 
 import type { ReactNode } from 'react';
@@ -13,7 +15,17 @@ export const Route = createRootRoute({
       { title: siteConfig.name },
       { name: 'description', content: siteConfig.description },
     ],
-    links: [{ rel: 'stylesheet', href: globalCss }],
+    links: [
+      // Основные шрифты грузим сразу, не дожидаясь CSS: меньше мигания текста при загрузке.
+      ...[cormorantFont, oswaldFont].map((href) => ({
+        rel: 'preload',
+        href,
+        as: 'font',
+        type: 'font/woff2',
+        crossOrigin: 'anonymous' as const,
+      })),
+      { rel: 'stylesheet', href: globalCss },
+    ],
   }),
   component: RootComponent,
 });

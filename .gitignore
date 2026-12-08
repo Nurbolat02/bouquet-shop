@@ -18,6 +18,7 @@ assets-source/
 # TanStack Start / Nitro / Turborepo
 .output/
 .nitro/
+.vercel/
 .tanstack/
 .vinxi/
 .turbo/

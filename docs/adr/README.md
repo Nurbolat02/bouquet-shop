@@ -10,6 +10,7 @@
 | [0004](0004-testing-vitest-playwright.md) | Тесты: Vitest + Testing Library, Playwright, Lighthouse CI | Принято |
 | [0005](0005-monorepo-pnpm-turborepo.md) | Монорепо: pnpm workspaces + Turborepo | Принято |
 | [0007](0007-admin-tanstack-start-app.md) | Админка: своё приложение `apps/admin` на TanStack Start, отдельный проект Vercel | Принято |
+| [0006](0006-tokens-demo-page.md) | Демонстрация токенов: страница `/dev/tokens`, без Storybook | Принято |
 
 ## Как писать ADR
 

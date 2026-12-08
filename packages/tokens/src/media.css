@@ -1,0 +1,6 @@
+/* Сгенерировано из src/tokens.ts командой `pnpm --filter @bouquet/tokens generate`. Не редактировать вручную. */
+
+@custom-media --bp-sm (width >= 480px);
+@custom-media --bp-md (width >= 1024px);
+@custom-media --bp-lg (width >= 1440px);
+@custom-media --bp-xl (width >= 1920px);

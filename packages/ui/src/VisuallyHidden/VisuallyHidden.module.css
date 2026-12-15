@@ -3,6 +3,7 @@
   width: 1px;
   height: 1px;
   padding: 0;
+  /* stylelint-disable-next-line declaration-property-unit-disallowed-list -- стандартный паттерн visually-hidden: элемент 1×1 px, не масштабируется */
   margin: -1px;
   overflow: hidden;
   white-space: nowrap;

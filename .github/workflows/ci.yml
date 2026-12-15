@@ -67,6 +67,33 @@ jobs:
       - name: Build
         run: pnpm build
 
+      # Браузеры Playwright кэшируются по хэшу lockfile: меняется версия Playwright, меняется кэш.
+      - name: Cache Playwright browsers
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
+
+      # На PR гоняем только Chromium (ADR-0004): быстро. Системные зависимости ставятся всегда,
+      # браузер скачивается, только если его нет в кэше.
+      - name: Install Playwright Chromium
+        run: pnpm --filter @bouquet/web exec playwright install --with-deps chromium
+
+      # E2E против production-сборки из шага Build (Turborepo берёт её из кэша).
+      - name: E2E tests (Chromium)
+        run: pnpm test:e2e -- --project=desktop-chromium
+
+      - name: Upload Playwright report
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: |
+            apps/*/playwright-report
+            apps/*/test-results
+          if-no-files-found: ignore
+          retention-days: 7
+
       - name: Upload coverage
         if: always()
         uses: actions/upload-artifact@v4

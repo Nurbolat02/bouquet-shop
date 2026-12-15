@@ -10,11 +10,77 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AboutRouteImport } from './routes/about'
+import { Route as ContactsRouteImport } from './routes/contacts'
+import { Route as CorporateRouteImport } from './routes/corporate'
+import { Route as DeliveryRouteImport } from './routes/delivery'
+import { Route as FaqRouteImport } from './routes/faq'
+import { Route as SearchRouteImport } from './routes/search'
+import { Route as CatalogIndexRouteImport } from './routes/catalog.index'
+import { Route as CatalogSlugRouteImport } from './routes/catalog.$slug'
+import { Route as CheckoutIndexRouteImport } from './routes/checkout.index'
+import { Route as CheckoutErrorRouteImport } from './routes/checkout.error'
+import { Route as CheckoutSuccessRouteImport } from './routes/checkout.success'
 import { Route as DevTokensRouteImport } from './routes/dev.tokens'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactsRoute = ContactsRouteImport.update({
+  id: '/contacts',
+  path: '/contacts',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CorporateRoute = CorporateRouteImport.update({
+  id: '/corporate',
+  path: '/corporate',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DeliveryRoute = DeliveryRouteImport.update({
+  id: '/delivery',
+  path: '/delivery',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FaqRoute = FaqRouteImport.update({
+  id: '/faq',
+  path: '/faq',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SearchRoute = SearchRouteImport.update({
+  id: '/search',
+  path: '/search',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CatalogIndexRoute = CatalogIndexRouteImport.update({
+  id: '/catalog/',
+  path: '/catalog/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CatalogSlugRoute = CatalogSlugRouteImport.update({
+  id: '/catalog/$slug',
+  path: '/catalog/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CheckoutIndexRoute = CheckoutIndexRouteImport.update({
+  id: '/checkout/',
+  path: '/checkout/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CheckoutErrorRoute = CheckoutErrorRouteImport.update({
+  id: '/checkout/error',
+  path: '/checkout/error',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CheckoutSuccessRoute = CheckoutSuccessRouteImport.update({
+  id: '/checkout/success',
+  path: '/checkout/success',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DevTokensRoute = DevTokensRouteImport.update({
@@ -25,28 +91,112 @@ const DevTokensRoute = DevTokensRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/contacts': typeof ContactsRoute
+  '/corporate': typeof CorporateRoute
+  '/delivery': typeof DeliveryRoute
+  '/faq': typeof FaqRoute
+  '/search': typeof SearchRoute
+  '/catalog/$slug': typeof CatalogSlugRoute
+  '/checkout/error': typeof CheckoutErrorRoute
+  '/checkout/success': typeof CheckoutSuccessRoute
   '/dev/tokens': typeof DevTokensRoute
+  '/catalog/': typeof CatalogIndexRoute
+  '/checkout/': typeof CheckoutIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/contacts': typeof ContactsRoute
+  '/corporate': typeof CorporateRoute
+  '/delivery': typeof DeliveryRoute
+  '/faq': typeof FaqRoute
+  '/search': typeof SearchRoute
+  '/catalog/$slug': typeof CatalogSlugRoute
+  '/checkout/error': typeof CheckoutErrorRoute
+  '/checkout/success': typeof CheckoutSuccessRoute
   '/dev/tokens': typeof DevTokensRoute
+  '/catalog': typeof CatalogIndexRoute
+  '/checkout': typeof CheckoutIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/contacts': typeof ContactsRoute
+  '/corporate': typeof CorporateRoute
+  '/delivery': typeof DeliveryRoute
+  '/faq': typeof FaqRoute
+  '/search': typeof SearchRoute
+  '/catalog/$slug': typeof CatalogSlugRoute
+  '/checkout/error': typeof CheckoutErrorRoute
+  '/checkout/success': typeof CheckoutSuccessRoute
   '/dev/tokens': typeof DevTokensRoute
+  '/catalog/': typeof CatalogIndexRoute
+  '/checkout/': typeof CheckoutIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/dev/tokens'
+  fullPaths:
+    | '/'
+    | '/about'
+    | '/contacts'
+    | '/corporate'
+    | '/delivery'
+    | '/faq'
+    | '/search'
+    | '/catalog/$slug'
+    | '/checkout/error'
+    | '/checkout/success'
+    | '/dev/tokens'
+    | '/catalog/'
+    | '/checkout/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/dev/tokens'
-  id: '__root__' | '/' | '/dev/tokens'
+  to:
+    | '/'
+    | '/about'
+    | '/contacts'
+    | '/corporate'
+    | '/delivery'
+    | '/faq'
+    | '/search'
+    | '/catalog/$slug'
+    | '/checkout/error'
+    | '/checkout/success'
+    | '/dev/tokens'
+    | '/catalog'
+    | '/checkout'
+  id:
+    | '__root__'
+    | '/'
+    | '/about'
+    | '/contacts'
+    | '/corporate'
+    | '/delivery'
+    | '/faq'
+    | '/search'
+    | '/catalog/$slug'
+    | '/checkout/error'
+    | '/checkout/success'
+    | '/dev/tokens'
+    | '/catalog/'
+    | '/checkout/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AboutRoute: typeof AboutRoute
+  ContactsRoute: typeof ContactsRoute
+  CorporateRoute: typeof CorporateRoute
+  DeliveryRoute: typeof DeliveryRoute
+  FaqRoute: typeof FaqRoute
+  SearchRoute: typeof SearchRoute
+  CatalogSlugRoute: typeof CatalogSlugRoute
+  CheckoutErrorRoute: typeof CheckoutErrorRoute
+  CheckoutSuccessRoute: typeof CheckoutSuccessRoute
   DevTokensRoute: typeof DevTokensRoute
+  CatalogIndexRoute: typeof CatalogIndexRoute
+  CheckoutIndexRoute: typeof CheckoutIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -56,6 +206,83 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contacts': {
+      id: '/contacts'
+      path: '/contacts'
+      fullPath: '/contacts'
+      preLoaderRoute: typeof ContactsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/corporate': {
+      id: '/corporate'
+      path: '/corporate'
+      fullPath: '/corporate'
+      preLoaderRoute: typeof CorporateRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/delivery': {
+      id: '/delivery'
+      path: '/delivery'
+      fullPath: '/delivery'
+      preLoaderRoute: typeof DeliveryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/faq': {
+      id: '/faq'
+      path: '/faq'
+      fullPath: '/faq'
+      preLoaderRoute: typeof FaqRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/search': {
+      id: '/search'
+      path: '/search'
+      fullPath: '/search'
+      preLoaderRoute: typeof SearchRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/catalog/': {
+      id: '/catalog/'
+      path: '/catalog'
+      fullPath: '/catalog/'
+      preLoaderRoute: typeof CatalogIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/catalog/$slug': {
+      id: '/catalog/$slug'
+      path: '/catalog/$slug'
+      fullPath: '/catalog/$slug'
+      preLoaderRoute: typeof CatalogSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/checkout/': {
+      id: '/checkout/'
+      path: '/checkout'
+      fullPath: '/checkout/'
+      preLoaderRoute: typeof CheckoutIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/checkout/error': {
+      id: '/checkout/error'
+      path: '/checkout/error'
+      fullPath: '/checkout/error'
+      preLoaderRoute: typeof CheckoutErrorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/checkout/success': {
+      id: '/checkout/success'
+      path: '/checkout/success'
+      fullPath: '/checkout/success'
+      preLoaderRoute: typeof CheckoutSuccessRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/dev/tokens': {
@@ -70,7 +297,18 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AboutRoute: AboutRoute,
+  ContactsRoute: ContactsRoute,
+  CorporateRoute: CorporateRoute,
+  DeliveryRoute: DeliveryRoute,
+  FaqRoute: FaqRoute,
+  SearchRoute: SearchRoute,
+  CatalogSlugRoute: CatalogSlugRoute,
+  CheckoutErrorRoute: CheckoutErrorRoute,
+  CheckoutSuccessRoute: CheckoutSuccessRoute,
   DevTokensRoute: DevTokensRoute,
+  CatalogIndexRoute: CatalogIndexRoute,
+  CheckoutIndexRoute: CheckoutIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

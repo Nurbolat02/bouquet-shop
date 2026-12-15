@@ -1,9 +1,11 @@
 import { createRootRoute, HeadContent, Outlet, Scripts } from '@tanstack/react-router';
 
 import globalCss from '@/app/styles/global.css?url';
+import { NotFoundPage } from '@/pages/not-found';
 import cormorantFont from '@/shared/assets/fonts/cormorant-variable.woff2?url';
 import oswaldFont from '@/shared/assets/fonts/oswald-variable.woff2?url';
 import { siteConfig } from '@/shared/config/site';
+import { DevNav } from '@/widgets/dev-nav';
 
 import type { ReactNode } from 'react';
 
@@ -28,11 +30,14 @@ export const Route = createRootRoute({
     ],
   }),
   component: RootComponent,
+  // Любой неизвестный адрес и notFound() из роутов без своей 404 показывают эту страницу.
+  notFoundComponent: NotFoundPage,
 });
 
 function RootComponent() {
   return (
     <RootDocument>
+      <DevNav />
       <Outlet />
     </RootDocument>
   );
